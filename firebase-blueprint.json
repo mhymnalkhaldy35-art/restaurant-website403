@@ -1,0 +1,25 @@
+{
+  "collections": {
+    "meals": {
+      "schema": {
+        "name": "string",
+        "category": "string",
+        "price": "number",
+        "img": "string",
+        "description": "string",
+        "rating": "number",
+        "duration": "string",
+        "tags": "array",
+        "ingredients": "array"
+      },
+      "indexes": []
+    },
+    "admins": {
+      "schema": {
+        "email": "string",
+        "createdAt": "string"
+      },
+      "indexes": []
+    }
+  }
+}

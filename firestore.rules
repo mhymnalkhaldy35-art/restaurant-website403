@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (default deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Admins collection rules
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.token.email == 'mhymnalkhaldy35@gmail.com';
+    }
+
+    // Meals collection rules
+    match /meals/{mealId} {
+      allow read: if true;
+      allow write: if request.auth != null && (
+        request.auth.token.email == 'mhymnalkhaldy35@gmail.com' || 
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Settings are static and only configured via developer/code, deny database modification
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

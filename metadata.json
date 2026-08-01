@@ -1,0 +1,6 @@
+{
+  "name": "مأكولات علي ناصر",
+  "description": "استمتع بأشهى مأكولات الفاست فود في مأكولات علي ناصر. برغر، بيتزا، بروستد، وشاورما بأعلى جودة عالمية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
